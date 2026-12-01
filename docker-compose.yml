@@ -1,0 +1,20 @@
+services:
+  banking-db:
+    image: postgres:17-alpine
+    container_name: bancoj-banking-db
+    environment:
+      POSTGRES_DB: ${BANKING_DB_NAME:-bancoj_banking}
+      POSTGRES_USER: ${BANKING_DB_USER:-bancoj}
+      POSTGRES_PASSWORD: ${BANKING_DB_PASSWORD:-bancoj}
+    ports:
+      - "${BANKING_DB_PORT:-5432}:5432"
+    volumes:
+      - banking_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${BANKING_DB_USER:-bancoj} -d ${BANKING_DB_NAME:-bancoj_banking}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  banking_db_data:
