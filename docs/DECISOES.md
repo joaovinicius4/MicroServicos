@@ -35,6 +35,18 @@ Contexto: fortalecer a consistência financeira, a rastreabilidade e a execuçã
 
 Alternativas consideradas: partidas dobradas completas no início; correção automática de divergências; edição do histórico; estornos parciais e de depósitos; saldo negativo no estorno; concluir toda a qualidade apenas ao final. O escopo confirmado preserva o histórico e prioriza entregas incrementais.
 
+## Decisões confirmadas em 01/12/2026
+
+Contexto: início da Entrega 1 (Base bancária e execução reproduzível) com geração do primeiro serviço (`banking-service`) via Spring Initializr.
+
+| Tema | Decisão | Consequência |
+| --- | --- | --- |
+| Idioma do código | Código-fonte, pacotes, tabelas e contratos de API em inglês; documentação e registro de estudo em português | Alinhamento com convenções comuns de ecossistema Spring e portfólio técnico |
+| Ambiente e versões | Java 17, Spring Boot 4.2.0, Maven Wrapper 3.9.9 e PostgreSQL `17-alpine` (Docker Compose e Testcontainers) | Ambiente padronizado e reproduzível sem exigir Maven global; Maven 3.9.9 escolhido por compatibilidade com IntelliJ |
+| Organização inicial | Serviços sob `services/<nome-do-servico>`, iniciando por `services/banking-service` com pacote base `com.bancoj.banking` | Isola cada microsserviço mantendo `docs/` e `docker-compose.yml` na raiz |
+| Evolução de schema | Flyway gerencia o schema (`spring.flyway.enabled=true`) e Hibernate apenas valida (`ddl-auto=validate`), com `open-in-view=false` | Evita alterações implícitas de tabela em runtime e garante histórico versionado de banco |
+| Configuração local | Variáveis de ambiente com valores padrão apenas para desenvolvimento local, documentadas em `.env.example` (sem versionar `.env`) | Facilita execução local sem segredos versionados |
+
 ## Pendências antes de cada implementação
 
 | Tema | O que definir | Quando resolver |
