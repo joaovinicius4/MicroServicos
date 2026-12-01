@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: banking-service
+
+  datasource:
+    url: jdbc:postgresql://${BANKING_DB_HOST:localhost}:${BANKING_DB_PORT:5432}/${BANKING_DB_NAME:bancoj_banking}
+    username: ${BANKING_DB_USER:bancoj}
+    password: ${BANKING_DB_PASSWORD:bancoj}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+server:
+  port: ${BANKING_SERVICE_PORT:8080}
