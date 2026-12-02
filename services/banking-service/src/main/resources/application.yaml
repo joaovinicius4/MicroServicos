@@ -16,4 +16,4 @@ spring:
     enabled: true
 
 server:
-  port: ${BANKING_SERVICE_PORT:8080}
+  port: ${BANKING_SERVICE_PORT:8091}
