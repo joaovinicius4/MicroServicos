@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1100" viewBox="0 0 1240 1100">
+<rect width="1240" height="1100" fill="white"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6" fill="none" stroke="black"/></marker></defs>
+<rect x="440" y="70" width="300" height="65" fill="white" stroke="black" stroke-width="2" />
+<text x="454" y="96" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">Cliente / Postman</text>
+<text x="454" y="120" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Requisições HTTP</text>
+<rect x="440" y="190" width="300" height="70" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="454" y="216" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">API Gateway · :8090</text>
+<text x="454" y="240" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Encaminha requisições · entrega 6</text>
+<rect x="40" y="340" width="300" height="100" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="54" y="366" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">Identidade · :8092</text>
+<text x="54" y="390" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Cadastro, login e permissões</text>
+<text x="54" y="414" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Planejado · entrega 3</text>
+<rect x="440" y="340" width="300" height="100" fill="white" stroke="black" stroke-width="2" />
+<text x="454" y="366" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">banking-service · :8091</text>
+<text x="454" y="390" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Contas, saldo e histórico</text>
+<text x="454" y="414" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Base de persistência presente</text>
+<rect x="840" y="340" width="300" height="100" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="854" y="366" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">Notificações · :8093</text>
+<text x="854" y="390" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Consome eventos e registra avisos</text>
+<text x="854" y="414" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Planejado · entrega 4</text>
+<rect x="40" y="530" width="300" height="95" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="54" y="556" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">Banco de identidade</text>
+<text x="54" y="580" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Usuários e credenciais</text>
+<text x="54" y="604" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Dados exclusivos do serviço</text>
+<rect x="440" y="530" width="300" height="95" fill="white" stroke="black" stroke-width="2" />
+<text x="454" y="556" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">PostgreSQL · bancoj_banking</text>
+<text x="454" y="580" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">accounts + ledger_entries</text>
+<text x="454" y="604" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Flyway + JPA · presentes</text>
+<rect x="840" y="530" width="300" height="95" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="854" y="556" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">Banco de notificações</text>
+<text x="854" y="580" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Avisos e deduplicação</text>
+<text x="854" y="604" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Dados exclusivos do serviço</text>
+<rect x="440" y="720" width="300" height="95" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="454" y="746" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">Publicador da Outbox</text>
+<text x="454" y="770" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Lê eventos pendentes no banco</text>
+<text x="454" y="794" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Planejado · entrega 4</text>
+<rect x="840" y="720" width="300" height="95" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="854" y="746" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="black">RabbitMQ</text>
+<text x="854" y="770" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Entrega e reentrega de eventos</text>
+<text x="854" y="794" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="black">Planejado · entrega 4</text>
+<polyline points="590,135 590,190" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="598" y="157" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">HTTP</text>
+<polyline points="440,225 190,225 190,340" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="448" y="247" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">HTTP</text>
+<polyline points="590,260 590,340" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="598" y="282" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">HTTP</text>
+<polyline points="190,440 190,530" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="198" y="462" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">SQL</text>
+<polyline points="590,440 590,530" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="598" y="462" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">SQL / transação local</text>
+<polyline points="990,440 990,530" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="998" y="462" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">SQL</text>
+<polyline points="590,625 590,720" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="598" y="647" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">Eventos pendentes</text>
+<polyline points="740,765 840,765" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="748" y="787" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">Publica</text>
+<polyline points="1140,765 1170,765 1170,390 1140,390" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1148" y="787" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="black">Consome</text>
+<text x="30" y="30" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="black">BANCO J — ARQUITETURA ATUAL E EVOLUÇÃO PLANEJADA</text>
+<text x="30" y="850" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="black">Linha contínua nas caixas: base presente. Caixa tracejada: componente futuro. Setas: fluxo previsto.</text>
+<text x="30" y="884" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="black">Transferência: débito + crédito + lançamentos + evento pendente em uma transação local (entregas 2 e 4).</text>
+<text x="30" y="918" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="black">Outbox: tabela futura no banco bancário; o publicador é um papel do serviço, sem exigir outro microsserviço.</text>
+<text x="30" y="952" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="black">Cada serviço controla seus dados. Bancos separados podem compartilhar uma instalação PostgreSQL.</text>
+<text x="30" y="986" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="black">Autorização também no serviço responsável. Estratégia de tokens e contratos ainda serão definidos.</text>
+<text x="30" y="1020" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="black">Estado conferido em 03/12/2026: entidades, repositórios, migration e Compose presentes; fluxos HTTP não implementados.</text>
+</svg>

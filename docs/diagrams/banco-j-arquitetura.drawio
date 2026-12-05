@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Arquitetura Banco J">
+    <mxGraphModel dx="1200" dy="1100" grid="1" page="1" pageWidth="1240" pageHeight="1100">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" value="Cliente / Postman&#10;Requisições HTTP" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="70" width="300" height="65" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway · :8090&#10;Encaminha requisições · entrega 6" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="190" width="300" height="70" />
+        </mxCell>
+        <mxCell id="identity" value="Identidade · :8092&#10;Cadastro, login e permissões&#10;Planejado · entrega 3" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="340" width="300" height="100" />
+        </mxCell>
+        <mxCell id="bank" value="banking-service · :8091&#10;Contas, saldo e histórico&#10;Base de persistência presente" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="340" width="300" height="100" />
+        </mxCell>
+        <mxCell id="notify" value="Notificações · :8093&#10;Consome eventos e registra avisos&#10;Planejado · entrega 4" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="340" width="300" height="100" />
+        </mxCell>
+        <mxCell id="id_db" value="Banco de identidade&#10;Usuários e credenciais&#10;Dados exclusivos do serviço" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="530" width="300" height="95" />
+        </mxCell>
+        <mxCell id="bank_db" value="PostgreSQL · bancoj_banking&#10;accounts + ledger_entries&#10;Flyway + JPA · presentes" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="530" width="300" height="95" />
+        </mxCell>
+        <mxCell id="notify_db" value="Banco de notificações&#10;Avisos e deduplicação&#10;Dados exclusivos do serviço" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="530" width="300" height="95" />
+        </mxCell>
+        <mxCell id="outbox" value="Publicador da Outbox&#10;Lê eventos pendentes no banco&#10;Planejado · entrega 4" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="720" width="300" height="95" />
+        </mxCell>
+        <mxCell id="broker" value="RabbitMQ&#10;Entrega e reentrega de eventos&#10;Planejado · entrega 4" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="720" width="300" height="95" />
+        </mxCell>
+        <mxCell id="e0" value="HTTP" source="client" target="gateway" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="HTTP" source="gateway" target="identity" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="190" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="HTTP" source="gateway" target="bank" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="SQL" source="identity" target="id_db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="SQL / transação local" source="bank" target="bank_db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="SQL" source="notify" target="notify_db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="Eventos pendentes" source="bank_db" target="outbox" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="Publica" source="outbox" target="broker" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Consome" source="broker" target="notify" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=open;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1170" y="765" />
+              <mxPoint x="1170" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n0" value="BANCO J — ARQUITETURA ATUAL E EVOLUÇÃO PLANEJADA" style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="12" width="1180" height="28" />
+        </mxCell>
+        <mxCell id="n1" value="Linha contínua nas caixas: base presente. Caixa tracejada: componente futuro. Setas: fluxo previsto." style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="832" width="1180" height="28" />
+        </mxCell>
+        <mxCell id="n2" value="Transferência: débito + crédito + lançamentos + evento pendente em uma transação local (entregas 2 e 4)." style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="866" width="1180" height="28" />
+        </mxCell>
+        <mxCell id="n3" value="Outbox: tabela futura no banco bancário; o publicador é um papel do serviço, sem exigir outro microsserviço." style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="900" width="1180" height="28" />
+        </mxCell>
+        <mxCell id="n4" value="Cada serviço controla seus dados. Bancos separados podem compartilhar uma instalação PostgreSQL." style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="934" width="1180" height="28" />
+        </mxCell>
+        <mxCell id="n5" value="Autorização também no serviço responsável. Estratégia de tokens e contratos ainda serão definidos." style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="968" width="1180" height="28" />
+        </mxCell>
+        <mxCell id="n6" value="Estado conferido em 03/12/2026: entidades, repositórios, migration e Compose presentes; fluxos HTTP não implementados." style="text;html=0;strokeColor=none;fillColor=none;align=left;fontColor=#000000;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="1002" width="1180" height="28" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
