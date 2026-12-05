@@ -7,6 +7,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 import org.hibernate.annotations.Immutable;
+
+import com.bancoj.banking.exception.InvalidMonetaryAmountException;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -99,20 +102,20 @@ public class LedgerEntry {
 
 	private static BigDecimal normalizePositiveAmount(BigDecimal value) {
 		if (value == null || value.compareTo(BigDecimal.ZERO) <= 0) {
-			throw new IllegalArgumentException("Entry amount must be greater than zero");
+			throw new InvalidMonetaryAmountException("Entry amount must be greater than zero");
 		}
 		if (value.stripTrailingZeros().scale() > MONETARY_SCALE) {
-			throw new IllegalArgumentException("Entry amount must have at most 2 decimal places");
+			throw new InvalidMonetaryAmountException("Entry amount must have at most 2 decimal places");
 		}
 		return value.setScale(MONETARY_SCALE, RoundingMode.UNNECESSARY);
 	}
 
 	private static BigDecimal normalizeNonNegativeAmount(BigDecimal value) {
 		if (value == null || value.compareTo(BigDecimal.ZERO) < 0) {
-			throw new IllegalArgumentException("Balance after entry must not be negative");
+			throw new InvalidMonetaryAmountException("Balance after entry must not be negative");
 		}
 		if (value.stripTrailingZeros().scale() > MONETARY_SCALE) {
-			throw new IllegalArgumentException("Balance after entry must have at most 2 decimal places");
+			throw new InvalidMonetaryAmountException("Balance after entry must have at most 2 decimal places");
 		}
 		return value.setScale(MONETARY_SCALE, RoundingMode.UNNECESSARY);
 	}

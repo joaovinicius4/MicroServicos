@@ -5,6 +5,10 @@ import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
+
+import com.bancoj.banking.exception.AccountBlockedException;
+import com.bancoj.banking.exception.InvalidMonetaryAmountException;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -62,8 +66,11 @@ public class Account {
 	}
 
 	public void credit(BigDecimal amount) {
+		if (isBlocked()) {
+			throw new AccountBlockedException(this.id);
+		}
 		if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
-			throw new IllegalArgumentException("Deposit amount must be greater than zero");
+			throw new InvalidMonetaryAmountException("Deposit amount must be greater than zero");
 		}
 		BigDecimal normalizedAmount = normalizeAmount(amount);
 		this.balance = this.balance.add(normalizedAmount).setScale(MONETARY_SCALE, RoundingMode.UNNECESSARY);
@@ -90,7 +97,7 @@ public class Account {
 
 	private static BigDecimal normalizeAmount(BigDecimal amount) {
 		if (amount.stripTrailingZeros().scale() > MONETARY_SCALE) {
-			throw new IllegalArgumentException("Monetary amount must have at most 2 decimal places");
+			throw new InvalidMonetaryAmountException("Monetary amount must have at most 2 decimal places");
 		}
 		return amount.setScale(MONETARY_SCALE, RoundingMode.UNNECESSARY);
 	}
