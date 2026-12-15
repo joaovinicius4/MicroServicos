@@ -34,7 +34,6 @@ import com.bancoj.banking.exception.InvalidMonetaryAmountException;
 import com.bancoj.banking.repository.AccountRepository;
 import com.bancoj.banking.repository.LedgerEntryRepository;
 
-/
 @ExtendWith(MockitoExtension.class)
 class AccountServiceTest {
 
