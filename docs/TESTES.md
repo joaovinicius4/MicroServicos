@@ -37,6 +37,10 @@ Dentro da pasta `services/banking-service`:
 - **`verify(...)` / `never()` / `verifyNoInteractions(...)`:** confirma se o serviço chamou (ou evitou chamar) os repositórios conforme a regra de negócio.
 - **`ReflectionTestUtils.setField(...)`:** utilitário de teste do Spring usado para preencher campos `private` sem setter público (como `id` ou `status = BLOCKED`), preservando o encapsulamento da entidade `Account`.
 - **`@ParameterizedTest` + `@ValueSource`:** executa o mesmo método de teste várias vezes com entradas diferentes *(equivalente ao `@pytest.mark.parametrize` em Python)*.
+- **`@SpringBootTest` + `@Import(TestcontainersConfiguration.class)`:** sobe o contexto completo do Spring Boot conectado a um container PostgreSQL 17 real e descartável no Docker (aplicando as migrations do Flyway automaticamente).
+- **`@AutoConfigureMockMvc` + `@Autowired MockMvc`:** cliente HTTP em memória que percorre `AccountController` → `AccountService` → JPA/Hibernate → PostgreSQL sem abrir porta TCP *(equivalente ao `TestClient` do FastAPI)*.
+- **`JdbcTemplate`:** helper do Spring para executar SQL direto no banco de testes (ex.: marcar uma conta como `BLOCKED` enquanto o endpoint administrativo ainda não existe).
+- **`@MockitoSpyBean`:** envolve um bean real do Spring (ex.: `LedgerEntryRepository`) permitindo que funcione normalmente contra o banco, mas possibilitando simular uma falha pontual para provar o rollback de `@Transactional`.
 
 ## 4. Cenários cobertos
 
@@ -53,3 +57,14 @@ Dentro da pasta `services/banking-service`:
 | `depositThrowsWhenAccountDoesNotExist` | Depósito em conta inexistente | Lança `AccountNotFoundException` e não salva conta nem lançamento |
 | `depositThrowsWhenAccountIsBlocked` | Depósito em conta com status `BLOCKED` | Lança `AccountBlockedException`, mantém saldo `0.00` e não salva nada |
 | `depositThrowsWhenAmountIsInvalid` *(4 casos)* | Depósito com valores `0`, `0.00`, `-10.00` e `10.123` | Lança `InvalidMonetaryAmountException`, mantém saldo `0.00` e não salva nada |
+
+### `AccountIntegrationTest` (testes de integração com Testcontainers — 6 testes)
+
+| Método de teste | Cenário testado | Resultado esperado |
+| --- | --- | --- |
+| `shouldOpenAccountDepositAndQueryBalanceAndStatement` | Fluxo completo via HTTP (`POST /accounts` → `POST /deposits` → `GET /accounts/{id}` → `GET /statement`) | Status `201`/`200`, saldo `0.00` → `100.50` e 1 lançamento confirmado persistido no PostgreSQL |
+| `shouldReturn404WhenAccountDoesNotExist` | `GET /accounts/{id}` com UUID inexistente | HTTP `404 Not Found` via `GlobalExceptionHandler` |
+| `shouldReturn400WithFieldErrorsWhenRequestIsInvalid` | `POST /accounts` com `holderName` em branco | HTTP `400 Bad Request` com `fieldErrors[0].field = "holderName"` |
+| `shouldReturn409WhenDepositingIntoBlockedAccount` | Depósito em conta marcada como `BLOCKED` no PostgreSQL | HTTP `409 Conflict` e saldo permanece `0.00` |
+| `shouldReturnStatementOrderedFromNewestToOldest` | Dois depósitos consecutivos (`50.00` e `25.00`) | Extrato devolve o mais recente primeiro (`25.00`, `balanceAfter: 75.00`) e o mais antigo depois (`50.00`) |
+| `shouldRollbackAccountBalanceWhenLedgerEntryPersistenceFails` | Falha forçada ao salvar `LedgerEntry` após atualizar o saldo da conta | `@Transactional` faz rollback no PostgreSQL: saldo continua `0.00` e extrato permanece vazio |

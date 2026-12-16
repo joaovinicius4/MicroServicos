@@ -1,10 +1,15 @@
 package com.bancoj.banking;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
@@ -14,8 +19,13 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.bancoj.banking.domain.Account;
+import com.bancoj.banking.domain.LedgerEntry;
+import com.bancoj.banking.repository.LedgerEntryRepository;
+import com.bancoj.banking.service.AccountService;
 import com.jayway.jsonpath.JsonPath;
 
 // Sobe o Spring Boot completo conectado a um PostgreSQL 17 real no Docker (Testcontainers)
@@ -31,6 +41,13 @@ class AccountIntegrationTest {
 	// Permite rodar SQL direto no Postgres do teste (ex.: simular conta bloqueada)
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
+
+	@Autowired
+	private AccountService accountService;
+
+	// Spy envolve o repositório real: funciona normal no Postgres, mas permite simular falha em 1 teste
+	@MockitoSpyBean
+	private LedgerEntryRepository ledgerEntryRepository;
 
 	@Test
 	void shouldOpenAccountDepositAndQueryBalanceAndStatement() throws Exception {
@@ -135,5 +152,70 @@ class AccountIntegrationTest {
 		mockMvc.perform(get("/accounts/{id}", accountId))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.balance").value(0.00));
+	}
+
+	@Test
+	void shouldReturnStatementOrderedFromNewestToOldest() throws Exception {
+		// 1. Cria conta
+		String createResponse = mockMvc.perform(post("/accounts")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"holderName": "Ana Pereira"}
+								"""))
+				.andExpect(status().isCreated())
+				.andReturn()
+				.getResponse()
+				.getContentAsString();
+
+		String accountId = JsonPath.read(createResponse, "$.id");
+
+		// 2. Faz dois depósitos em sequência (pequena pausa garante created_at distinto no Postgres)
+		mockMvc.perform(post("/accounts/{id}/deposits", accountId)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"amount": 50.00, "description": "First deposit"}
+								"""))
+				.andExpect(status().isCreated());
+
+		Thread.sleep(10);
+
+		mockMvc.perform(post("/accounts/{id}/deposits", accountId)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"amount": 25.00, "description": "Second deposit"}
+								"""))
+				.andExpect(status().isCreated());
+
+		// 3. Confirma extrato ordenado do mais recente (índice 0) para o mais antigo (índice 1)
+		mockMvc.perform(get("/accounts/{id}/statement", accountId))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.length()").value(2))
+				.andExpect(jsonPath("$[0].description").value("Second deposit"))
+				.andExpect(jsonPath("$[0].amount").value(25.00))
+				.andExpect(jsonPath("$[0].balanceAfter").value(75.00))
+				.andExpect(jsonPath("$[1].description").value("First deposit"))
+				.andExpect(jsonPath("$[1].amount").value(50.00))
+				.andExpect(jsonPath("$[1].balanceAfter").value(50.00));
+	}
+
+	@Test
+	void shouldRollbackAccountBalanceWhenLedgerEntryPersistenceFails() {
+		// 1. Abre conta real no PostgreSQL com saldo 0.00
+		Account created = accountService.openAccount("Bruno Lima");
+		UUID accountId = created.getId();
+
+		// 2. Força falha na gravação do lançamento (depois de accountRepository.save já ter atualizado o saldo)
+		doThrow(new RuntimeException("Simulated ledger failure"))
+				.when(ledgerEntryRepository).save(any(LedgerEntry.class));
+
+		// 3. Executa o depósito e confirma que a exceção foi lançada
+		assertThatThrownBy(() -> accountService.deposit(accountId, new BigDecimal("200.00"), "Rollback test"))
+				.isInstanceOf(RuntimeException.class)
+				.hasMessage("Simulated ledger failure");
+
+		// 4. Confirma no PostgreSQL real que @Transactional desfez tudo: saldo 0.00 e 0 lançamentos
+		Account reloaded = accountService.getAccount(accountId);
+		assertThat(reloaded.getBalance()).isEqualByComparingTo("0.00");
+		assertThat(accountService.getStatement(accountId)).isEmpty();
 	}
 }
