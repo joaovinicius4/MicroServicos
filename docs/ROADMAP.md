@@ -1,18 +1,18 @@
 # Plano de implementação
 
-Todas as entregas estão pendentes. Este plano atualiza a proposta original com as decisões confirmadas em 26/11/2026. Não há datas de execução ou prazos definidos.
+A Entrega 1 está concluída; as entregas 2 a 7 estão pendentes. Este plano atualiza a proposta original com as decisões confirmadas em 26/11/2026. Não há datas de execução ou prazos definidos.
 
 ## 1. Base bancária e execução reproduzível
 
-- [ ] Definir versões compatíveis, estrutura inicial, moeda, precisão e escala monetária.
-- [ ] Criar o serviço bancário com Spring Boot, PostgreSQL e migrations.
-- [ ] Criar contas com saldo inicial zero e depósitos simulados.
-- [ ] Registrar cada alteração de saldo com seu lançamento correspondente na mesma transação.
-- [ ] Consultar saldo e extrato; preservar lançamentos confirmados contra edição e exclusão.
-- [ ] Preparar Docker Compose para as dependências já utilizadas, sem exigir os componentes futuros.
-- [ ] Fornecer dados fictícios de demonstração carregados explicitamente e de forma opcional.
-- [ ] Criar coleção Postman para o fluxo disponível, configuração sem segredos e instruções verificadas.
-- [ ] Configurar integração contínua com os primeiros testes de regras e persistência.
+- [x] Definir versões compatíveis, estrutura inicial, moeda, precisão e escala monetária.
+- [x] Criar o serviço bancário com Spring Boot, PostgreSQL e migrations.
+- [x] Criar contas com saldo inicial zero e depósitos simulados.
+- [x] Registrar cada alteração de saldo com seu lançamento correspondente na mesma transação.
+- [x] Consultar saldo e extrato; preservar lançamentos confirmados contra edição e exclusão.
+- [x] Preparar Docker Compose para as dependências já utilizadas, sem exigir os componentes futuros.
+- [x] Fornecer dados fictícios de demonstração carregados explicitamente e de forma opcional.
+- [x] Criar coleção Postman para o fluxo disponível, configuração sem segredos e instruções verificadas.
+- [x] Configurar integração contínua com os primeiros testes de regras e persistência.
 
 Conclusão: criar conta, depositar e consultar saldo e extrato funciona; dados sobrevivem ao reinício; saldo e lançamento são atômicos. Outra pessoa executa o fluxo documentado. Os testes obrigatórios passam na integração contínua.
 
