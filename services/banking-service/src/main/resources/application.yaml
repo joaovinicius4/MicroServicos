@@ -17,3 +17,8 @@ spring:
 
 server:
   port: ${BANKING_SERVICE_PORT:8091}
+
+banking:
+  demo:
+    seed:
+      enabled: ${BANKING_DEMO_SEED_ENABLED:false}
